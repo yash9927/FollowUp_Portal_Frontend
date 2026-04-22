@@ -1,8 +1,20 @@
 import React from 'react';
-import { Outlet } from 'react-router-dom';
+import { Navigate, Outlet } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+
+const skipAuth = import.meta.env.VITE_SKIP_AUTH === 'true';
 
 const PublicRoute = () => {
-  console.log('PublicRoute rendering');
+  const token = useSelector((state) => state.auth.token);
+
+  if (skipAuth) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
+  if (token) {
+    return <Navigate to="/dashboard" replace />;
+  }
+
   return <Outlet />;
 };
 
